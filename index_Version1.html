@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Village Complaint System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2c7be5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            background: #2c7be5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1a5db5;
+        }
+
+        .status-box {
+            padding: 10px;
+            background: #e9f7df;
+            border-left: 5px solid #28a745;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Village Complaint Portal</h1>
+    <p>Submit and Track Complaints Easily</p>
+</header>
+
+<div class="container">
+    <h2>Register a Complaint</h2>
+
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Phone Number</label>
+    <input type="text" id="phone" placeholder="Enter your phone number">
+
+    <label>Category</label>
+    <select id="category">
+        <option>Water Supply</option>
+        <option>Electricity</option>
+        <option>Road Damage</option>
+        <option>Garbage/Waste</option>
+        <option>Health & Sanitation</option>
+        <option>Other</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="description" rows="4" placeholder="Describe your problem..."></textarea>
+
+    <button onclick="submitComplaint()">Submit Complaint</button>
+
+    <h2>Track Complaint</h2>
+    <label>Enter Complaint ID</label>
+    <input type="text" id="trackId" placeholder="e.g. CMP1234">
+
+    <button onclick="trackComplaint()">Check Status</button>
+
+    <div id="statusOutput"></div>
+</div>
+
+<script>
+    // Store complaints in browser's session (prototype only)
+    let complaints = {};
+
+    function submitComplaint() {
+        let name = document.getElementById("name").value;
+        let phone = document.getElementById("phone").value;
+        let category = document.getElementById("category").value;
+        let description = document.getElementById("description").value;
+
+        if (!name || !phone || !description) {
+            alert("Please fill all required fields!");
+            return;
+        }
+
+        // Create a random complaint ID
+        let complaintId = "CMP" + Math.floor(Math.random() * 9000 + 1000);
+
+        // Save complaint
+        complaints[complaintId] = {
+            name: name,
+            phone: phone,
+            category: category,
+            description: description,
+            status: "Received"
+        };
+
+        alert("Complaint Submitted!\nYour Complaint ID: " + complaintId);
+
+        // Optionally, clear the form for a better UX
+        document.getElementById("name").value = '';
+        document.getElementById("phone").value = '';
+        document.getElementById("category").selectedIndex = 0;
+        document.getElementById("description").value = '';
+    }
+
+    function trackComplaint() {
+        let id = document.getElementById("trackId").value.trim();
+
+        if (complaints[id]) {
+            let c = complaints[id];
+            document.getElementById("statusOutput").innerHTML = `
+                <div class="status-box">
+                    <h3>Status: ${c.status}</h3>
+                    <p><b>Category:</b> ${c.category}</p>
+                    <p><b>Description:</b> ${c.description}</p>
+                </div>
+            `;
+        } else {
+            document.getElementById("statusOutput").innerHTML = `
+                <div class="status-box" style="background:#f8d7da;border-left-color:#dc3545;">
+                    Complaint ID not found!
+                </div>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
